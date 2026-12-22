@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chill K Jetbrains Mono V1.0 检查样本</title>
+  <style>
+    @font-face {
+      font-family: "Chill K Jetbrains Mono";
+      src: url("./ChillKJetbrainsMono-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+      font-family: "Chill K Jetbrains Mono", monospace;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    body {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 28px 64px;
+      background: #f5f3ee;
+      color: #171717;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 2.4rem 0 0.7rem;
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0.45rem 0;
+    }
+
+    .meta {
+      color: #666;
+    }
+
+    pre,
+    .cells {
+      overflow-x: auto;
+      padding: 18px 20px;
+      border: 1px solid #d7d2c7;
+      border-radius: 10px;
+      background: #fff;
+      font: 400 30px/1.65 "Chill K Jetbrains Mono", monospace;
+      font-variant-ligatures: contextual common-ligatures;
+    }
+
+    pre {
+      margin: 0;
+    }
+
+    .cells {
+      white-space: nowrap;
+    }
+
+    .cells span {
+      display: inline-block;
+      box-sizing: border-box;
+      width: 1.2em;
+      border-right: 1px solid #c7d5df;
+      background: linear-gradient(90deg, #f4f8fb 0, #f4f8fb 50%, #fff 50%);
+      text-align: left;
+    }
+
+    .cells span:first-child {
+      border-left: 1px solid #c7d5df;
+    }
+
+    .note {
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #d7d2c7;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #151515;
+        color: #ededed;
+      }
+
+      .meta,
+      .note,
+      footer {
+        color: #aaa;
+      }
+
+      pre,
+      .cells {
+        border-color: #3c3c3c;
+        background: #202020;
+      }
+
+      .cells span {
+        border-color: #52616b;
+        background: linear-gradient(90deg, #26323a 0, #26323a 50%, #202020 50%);
+      }
+
+      footer {
+        border-color: #3c3c3c;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Chill K Jetbrains Mono V1.0</h1>
+  <p class="meta">寒蝉宽黑 混 JetBrains Mono · Regular · 1000 UPM</p>
+
+  <h2>2:1 网格检查</h2>
+  <p class="note">上下两行的闭合竖线应当对齐：40 个 ASCII 字符 = 20 个汉字。</p>
+  <pre>|0123456789012345678901234567890123456789|
+|永国中文寒蝉宽黑混合排版测试一二三四五六|</pre>
+
+  <h2>半角假名检查</h2>
+  <p class="note">半角片假名保留 0.6em，5 个字符与 5 个 ASCII 字符等宽。</p>
+  <pre>|ｱｲｳｴｵ|
+|abcde|</pre>
+
+  <h2>标点与单元格</h2>
+  <p class="note">每个带底色单元格宽 1.2em。成对括号的内侧留白在 V0.1 基础上再增加 30；U+FF65 保持精确居中。</p>
+  <div class="cells" aria-label="标点宽度检查">
+    <span>。</span><span>！</span><span>，</span><span>？</span><span>｡</span><span>｢</span><span>｣</span><span>､</span><span>･</span>
+  </div>
+
+  <h2>配对括号</h2>
+  <p class="note">每对括号的内侧留白都保留各自原有的窄边差异，相对最初 V0.1 共增加 50。</p>
+  <pre>〈文字〉 《文字》 「文字」 『文字』 【文字】 〔文字〕
+〖文字〗 〘文字〙 〚文字〛 （文字）
+［文字］ ｛文字｝ ｟文字｠
+〝文字〞 〟  ｢文字｣</pre>
+
+  <h2>中英文混排</h2>
+  <pre>寒蝉宽黑负责 CJK 字形，JetBrains Mono 负责拉丁字形。
+混合排版时，一个汉字正好占据两个代码字符格。
+const 状态 = 成功 ? "完成" : "继续";</pre>
+
+  <h2>代码连字</h2>
+  <pre>const equal = left === right;
+const different = left !== right;
+const compare = (a, b) =&gt; a &gt;= b;
+const pointer = value -&gt; value;</pre>
+
+  <h2>中文标点与正文</h2>
+  <pre>中文排版需要正确处理“引号”、（括号）、
+书名号《字体》和省略号……
+标点测试：。！，？；：｡｢文字｣､･</pre>
+
+  <footer>
+    JetBrains Mono 与 Chill K Sans 的原始版权和 SIL Open Font License 1.1
+    声明保存在字体的 name 表中。
+  </footer>
+</body>
+</html>
