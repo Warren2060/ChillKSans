@@ -1,0 +1,28 @@
+Chill K Jetbrains Mono V1.0
+寒蝉宽黑 混 JetBrains Mono
+
+|0123456789012345678901234567890123456789|
+|永国中文寒蝉宽黑混合排版测试一二三四五六|
+
+|ｱｲｳｴｵ|
+|abcde|
+
+。！，？｡｢｣､･
+
+〈文字〉 《文字》 「文字」 『文字』 【文字】 〔文字〕
+〖文字〗 〘文字〙 〚文字〛 （文字）
+［文字］ ｛文字｝ ｟文字｠
+〝文字〞 〟  ｢文字｣
+
+寒蝉宽黑负责 CJK 字形，JetBrains Mono 负责拉丁字形。
+混合排版时，一个汉字正好占据两个代码字符格。
+const 状态 = 成功 ? "完成" : "继续";
+
+const equal = left === right;
+const different = left !== right;
+const compare = (a, b) => a >= b;
+const pointer = value -> value;
+
+中文排版需要正确处理“引号”、（括号）、
+书名号《字体》和省略号……
+标点测试：。！，？；：｡｢文字｣､･
